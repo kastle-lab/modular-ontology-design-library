@@ -1,0 +1,21 @@
+@prefix pub: <https://example.org/publication#> .
+@prefix et: <https://archive.org/services/purl/domain/modular_ontology_design_library/explicittyping#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+pub:Publication a owl:Class .
+pub:PublicationType a owl:Class ;
+    rdfs:subClassOf et:Type .
+
+pub:hasPublicationType a owl:ObjectProperty ;
+    rdfs:subPropertyOf et:hasType ;
+    rdfs:domain pub:Publication ;
+    rdfs:range pub:PublicationType .
+
+pub:ResearchArticle a pub:PublicationType .
+pub:ReviewArticle   a pub:PublicationType .
+
+pub:Paper_001 a pub:Publication ;
+    pub:hasPublicationType pub:ResearchArticle .
+pub:Paper_002 a pub:Publication ;
+    pub:hasPublicationType pub:ReviewArticle .

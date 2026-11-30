@@ -3,7 +3,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure}[h!]
 \begin{center}
-\includegraphics[width=.7\textwidth]{figures/explicit}
+\includegraphics[width=.7\textwidth]{../modl/explicit-typing/explicit-typing-pattern.pdf}
 \end{center}
 \caption{Schema Diagram for the Explicit Typing Pattern. The visual notation is explained in Chapter \ref{chap:prelims}.}
 \label{fig:Explicit}
@@ -37,6 +37,40 @@ The pattern for explicit typing is very straightforward. Indeed, it is merely a 
 \item What is the type of Event?
 \item Which type of apparatus is that?
 \end{enumerate}
+
+\clearpage
+\subsection{Example: Publication Type}
+A library catalogue records whether a paper is a research article or a review
+article. The Publication Type module specializes \textsf{hasType} as
+\textsf{hasPublicationType}. Its domain is \textsf{Publication} and its range
+is \textsf{PublicationType}, a subclass of the pattern's \textsf{Type}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\textwidth]{patterns/examples/publication-type-schema.pdf}
+\caption{Schema of the Publication Type module.}
+\label{fig:explicit-publication-type}
+\end{figure}
+
+In the Turtle data below, both papers are instances of \textsf{Publication}.
+Each category is a named individual of \textsf{PublicationType}, so the
+catalogue can add a category such as \textsf{BookChapter} without changing
+the schema.
+
+\begin{verbatim}
+@prefix pub: <https://example.org/publication#> .
+
+pub:ResearchArticle a pub:PublicationType .
+pub:ReviewArticle   a pub:PublicationType .
+
+pub:Paper_001 a pub:Publication ;
+    pub:hasPublicationType pub:ResearchArticle .
+pub:Paper_002 a pub:Publication ;
+    pub:hasPublicationType pub:ReviewArticle .
+\end{verbatim}
+
+What type of publication is \texttt{Paper\_001}? Following
+\textsf{hasPublicationType} gives \texttt{ResearchArticle}.
 
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
