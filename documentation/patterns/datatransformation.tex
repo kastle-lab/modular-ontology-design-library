@@ -1,0 +1,172 @@
+\section{DataTransformation}
+\label{sec:DataTransformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.9\textwidth]{figures/datatransformation}
+\end{center}
+\caption{Schema Diagram for the DataTransformation Pattern. The visual notation is explained in Chapter \ref{chap:prelims}.}
+\label{fig:DataTransformation}
+\end{figure}
+\subsection{Summary}
+\label{sum:DataTransformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The \textsf{DataTransformation} pattern describes a transformation method where some data is used as input and some as output. The transformation is a kind of \textsf{Algorithm}. It is executed in some sort of \textsf{ComputationalEnvironment} and it occurs during a \textsf{SpatiotemporalExtent}. Each piece of \textsf{Data} plays a role in the transformation: an \textsf{InputRole}, an \textsf{OutputRole}, or a \textsf{ParameterRole}. Each piece of \textsf{Data} has a \textsf{DataType} and a \textsf{Payload}, which holds the actual content. \textsf{Data} is also an \textsf{EntityWithProvenance} (Section \ref{sec:Provenance}).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Axiomatization}
+\label{axs:DataTransformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+% Subclasses
+\textsf{DataTransformation} &\sqsubseteq \textsf{Algorithm} \\
+\textsf{Data} &\sqsubseteq \textsf{EntityWithProvenance} \\
+% Existential restrictions on DataTransformation
+\textsf{DataTransformation} &\sqsubseteq \exists\textsf{providesInputRole.InputRole} \\
+\textsf{DataTransformation} &\sqsubseteq \exists\textsf{providesOutputRole.OutputRole} \\
+\textsf{DataTransformation} &\sqsubseteq \exists\textsf{occursInCE.ComputationalEnvironment} \\
+\textsf{DataTransformation} &\sqsubseteq \exists\textsf{occursDuringSTE.SpatiotemporalExtent} \\
+% Existential restrictions on Data
+\textsf{Data} &\sqsubseteq \exists\textsf{hasDataType.DataType} \\
+\textsf{Data} &\sqsubseteq \exists\textsf{hasPayload.Payload} \\
+% Role restrictions
+\textsf{InputRole} &\sqsubseteq \exists\textsf{performsInputRole}^-\textsf{.Data} \\
+\textsf{OutputRole} &\sqsubseteq \exists\textsf{performsOutputRole}^-\textsf{.Data} \\
+\textsf{ParameterRole} &\sqsubseteq \exists\textsf{performsParameterRole}^-\textsf{.Data} \\
+% Range restrictions
+\textsf{DataTransformation} &\sqsubseteq \forall\textsf{providesInputRole.InputRole} \\
+\textsf{DataTransformation} &\sqsubseteq \forall\textsf{providesOutputRole.OutputRole} \\
+\textsf{DataTransformation} &\sqsubseteq \forall\textsf{providesParameterRole.ParameterRole} \\
+\textsf{Data} &\sqsubseteq \forall\textsf{hasDataType.DataType} \\
+\textsf{Data} &\sqsubseteq \forall\textsf{hasPayload.Payload} \\
+\textsf{Data} &\sqsubseteq \forall\textsf{performsInputRole.InputRole} \\
+\textsf{Data} &\sqsubseteq \forall\textsf{performsOutputRole.OutputRole} \\
+\textsf{Data} &\sqsubseteq \forall\textsf{performsParameterRole.ParameterRole}
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Explanations}
+\label{exp:DataTransformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}
+\item Subclass.
+\item Subclass.
+\item A \textsf{DataTransformation} provides at least one \textsf{InputRole}.
+\item A \textsf{DataTransformation} provides at least one \textsf{OutputRole}.
+\item A \textsf{DataTransformation} occurs in at least one \textsf{ComputationalEnvironment}.
+\item A \textsf{DataTransformation} occurs during at least one \textsf{SpatiotemporalExtent}.
+\item A piece of \textsf{Data} has at least one \textsf{DataType}.
+\item A piece of \textsf{Data} has at least one \textsf{Payload}.
+\item An \textsf{InputRole} is performed by at least one piece of \textsf{Data}.
+\item An \textsf{OutputRole} is performed by at least one piece of \textsf{Data}.
+\item A \textsf{ParameterRole} is performed by at least one piece of \textsf{Data}.
+\item Range: the range of \textsf{providesInputRole} is \textsf{InputRole}.
+\item Range: the range of \textsf{providesOutputRole} is \textsf{OutputRole}.
+\item Range: the range of \textsf{providesParameterRole} is \textsf{ParameterRole}. A transformation may have no parameters.
+\item Range: the range of \textsf{hasDataType} is \textsf{DataType}.
+\item Range: the range of \textsf{hasPayload} is \textsf{Payload}.
+\item Range: the range of \textsf{performsInputRole} is \textsf{InputRole}.
+\item Range: the range of \textsf{performsOutputRole} is \textsf{OutputRole}.
+\item Range: the range of \textsf{performsParameterRole} is \textsf{ParameterRole}.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Competency Questions}
+\label{cqs:DataTransformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}[CQ1.]
+\item What fuel consumption rate was calculated for a stint of a 24-hour race?
+\item Which data were used as input to the fuel consumption analysis?
+\item What sampling interval was used in the analysis?
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Example}
+\label{ex:DataTransformation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+Example: The \textsf{FuelConsumptionAnalysis} module is a data transformation that calculates fuel consumption rates during a 24-hour endurance race. It takes the fuel level, distance, and lap count of a stint as input, uses the sampling interval as a parameter, and produces the fuel consumption rate as output. It applies difference and aggregation in a \textsf{ComputationalEnvironment}. The module provides \textsf{TelemetryInputRole}, \textsf{ConsumptionOutputRole}, and \textsf{IntervalParameterRole}, which specialize \textsf{InputRole}, \textsf{OutputRole}, and \textsf{ParameterRole}. Each \textsf{RaceData} instance has a \textsf{DataType} and a \textsf{Payload} that holds its content, and it inherits provenance through \textsf{EntityWithProvenance}. Figure \ref{fig:FuelConsumptionAnalysis} shows the schema diagram of the module.
+
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.9\textwidth]{patterns/example/fuel_consumption_schema}
+\end{center}
+\caption{Schema Diagram for the FuelConsumptionAnalysis Module. The visual notation is explained in Chapter \ref{chap:prelims}.}
+\label{fig:FuelConsumptionAnalysis}
+\end{figure}
+
+For one stint, the seven fuel readings are 42, 47, 56, 66, 76, 88, and 101 L. The stint covers 151 km in 7 laps.
+\begin{align*}
+\Delta F &= (47-42) + (56-47) + (66-56) + (76-66) + (88-76) + (101-88) \\
+         &= 5 + 9 + 10 + 10 + 12 + 13 = 59\ \text{L} \\
+\text{rate} &= \frac{59\ \text{L}}{7\ \text{laps}} = 8.4\ \text{L/lap} \\
+\text{rate} &= \frac{59\ \text{L}}{151\ \text{km}} \times 100 = 39.1\ \text{L/100 km}
+\end{align*}
+
+The following example data populate the module.
+{\footnotesize
+\begin{verbatim}
+# Class declarations
+:FuelConsumptionAnalysis rdfs:subClassOf :DataTransformation .
+:RaceData                rdfs:subClassOf :Data .
+:TelemetryInputRole      rdfs:subClassOf :InputRole .
+:ConsumptionOutputRole   rdfs:subClassOf :OutputRole .
+:IntervalParameterRole   rdfs:subClassOf :ParameterRole .
+
+# Transformation
+:Analysis_01  a :FuelConsumptionAnalysis ;
+    rdfs:comment "Difference and aggregation" ;
+    :providesInputRole :In_FuelLevel , :In_Distance , :In_LapCount ;
+    :providesOutputRole :Out_Rate ;
+    :providesParameterRole :Param_Interval ;
+    :occursInCE :Script_01 ;
+    :occursDuringSTE :Stint_01 .
+
+# Roles
+:In_FuelLevel   a :TelemetryInputRole .
+:In_Distance    a :TelemetryInputRole .
+:In_LapCount    a :TelemetryInputRole .
+:Out_Rate       a :ConsumptionOutputRole .
+:Param_Interval a :IntervalParameterRole .
+
+# Data
+:FuelLevel a :RaceData ;
+    :performsInputRole :In_FuelLevel ;
+    :participatesInDataTransformation :Analysis_01 ;
+    :hasDataType :Decimal ; :hasPayload :Payload_Fuel .
+:Distance a :RaceData ;
+    :performsInputRole :In_Distance ;
+    :participatesInDataTransformation :Analysis_01 ;
+    :hasDataType :Decimal ; :hasPayload :Payload_Dist .
+:LapCount a :RaceData ;
+    :performsInputRole :In_LapCount ;
+    :participatesInDataTransformation :Analysis_01 ;
+    :hasDataType :Integer ; :hasPayload :Payload_Laps .
+:ConsumptionRate a :RaceData ;
+    :performsOutputRole :Out_Rate ;
+    :participatesInDataTransformation :Analysis_01 ;
+    :hasDataType :Decimal ; :hasPayload :Payload_Rate .
+:SamplingInterval a :RaceData ;
+    :performsParameterRole :Param_Interval ;
+    :participatesInDataTransformation :Analysis_01 ;
+    :hasDataType :Integer ; :hasPayload :Payload_Interval .
+
+# Supporting individuals
+:Decimal  a :DataType .
+:Integer  a :DataType .
+:Payload_Fuel     a :Payload ; rdfs:label "42, 47, 56, 66, 76, 88, 101 L" .
+:Payload_Dist     a :Payload ; rdfs:label "151 km" .
+:Payload_Laps     a :Payload ; rdfs:label "7" .
+:Payload_Rate     a :Payload ; rdfs:label "8.4 L/lap; 39.1 L/100 km" .
+:Payload_Interval a :Payload ; rdfs:label "10 min" .
+:Script_01 a :ComputationalEnvironment ;
+    rdfs:label "telemetry analysis script" .
+:Stint_01  a :SpatiotemporalExtent ;
+    rdfs:label "24-hour race, hours 5 to 6" .
+\end{verbatim}
+}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End Section
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
