@@ -1,0 +1,169 @@
+\section{StateTransition}
+\label{sec:StateTransition}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.8\textwidth]{../modl/state-transition/state-transition-pattern}
+\end{center}
+\caption{Schema Diagram for the StateTransition Pattern. The visual notation is explained in Chapter \ref{chap:prelims}.}
+\label{fig:StateTransition}
+\end{figure}
+\subsection{Summary}
+\label{sum:StateTransition}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The \textsf{StateTransition} Pattern is a way of modelling how something moves from one state to another over time. A \textsf{Process} has \textsf{State}s, \textsf{StateTransition}s, and \textsf{Action}s. Each \textsf{StateTransition} starts from one \textsf{State} and ends at one \textsf{State}. An \textsf{Action} acts on a \textsf{State} and triggers the \textsf{StateTransition}. States are linked to the state that comes after them with \textsf{hasNextState}. A \textsf{State} can have a \textsf{Descriptor} that gives more information about it. Both \textsf{Process} and \textsf{Descriptor} are subclasses of \textsf{EntityWithProvenance} (Section \ref{sec:Provenance}).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Axiomatization}
+\label{axs:StateTransition}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\textsf{Process} &\sqsubseteq \textsf{EntityWithProvenance} \\
+\textsf{Descriptor} &\sqsubseteq \textsf{EntityWithProvenance} \\
+\textsf{Process} &\sqsubseteq \exists\textsf{hasState.State} \\
+\textsf{Process} &\sqsubseteq \exists\textsf{hasStateTransition.StateTransition} \\
+\textsf{Process} &\sqsubseteq \exists\textsf{hasAction.Action} \\
+\textsf{StateTransition} &\sqsubseteq \text{=1}\textsf{startsFrom.State} \\
+\textsf{StateTransition} &\sqsubseteq \text{=1}\textsf{endsAt.State} \\
+\textsf{Action} &\sqsubseteq \text{=1}\textsf{actsOn.State} \\
+\textsf{Action} &\sqsubseteq \text{=1}\textsf{Triggers.StateTransition} \\
+\textsf{State} &\sqsubseteq \forall\textsf{hasNextState.State} \\
+\top &\sqsubseteq \forall\textsf{hasState.State} \\
+\top &\sqsubseteq \forall\textsf{hasNextState.State} \\
+\top &\sqsubseteq \exists\textsf{startsFrom.State} \\
+\top &\sqsubseteq \exists\textsf{endsAt.State} \\
+\top &\sqsubseteq \exists\textsf{hasStateTransition.StateTransition} \\
+\top &\sqsubseteq \exists\textsf{hasAction.Action}
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Explanations}
+\label{exp:StateTransition}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}
+\item Subclass: a \textsf{Process} is an \textsf{EntityWithProvenance}.
+\item Subclass: a \textsf{Descriptor} is an \textsf{EntityWithProvenance}.
+\item Existential: a \textsf{Process} has at least one \textsf{State}.
+\item Existential: a \textsf{Process} has at least one \textsf{StateTransition}.
+\item Existential: a \textsf{Process} has at least one \textsf{Action}.
+\item A \textsf{StateTransition} starts from exactly one \textsf{State}.
+\item A \textsf{StateTransition} ends at exactly one \textsf{State}.
+\item An \textsf{Action} acts on exactly one \textsf{State}.
+\item An \textsf{Action} triggers exactly one \textsf{StateTransition}.
+\item Scoped Range: the scoped range of \textsf{hasNextState}, scoped by \textsf{State}, is \textsf{State}.
+\item Range: the range of \textsf{hasState} is \textsf{State}.
+\item Range: the range of \textsf{hasNextState} is \textsf{State}.
+\item Existential: everything has at least one start \textsf{State}.
+\item Existential: everything has at least one end \textsf{State}.
+\item Existential: everything has at least one \textsf{StateTransition}.
+\item Existential: everything has at least one \textsf{Action}.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Competency Questions}
+\label{cqs:StateTransition}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}[CQ1.]
+\item Which tracking event triggered the transition of package Pkg001 from InTransit to OutForDelivery?
+\item In what order did package Pkg001 go through its states, from PreTransit to Delivered?
+\item When was package Pkg001 delivered?
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Examples}
+\label{exs:StateTransition}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The \textsf{PackageDelivery} module tracks one package from the moment it is ready for pickup until it is delivered to the customer. \textsf{PackageDelivery} is a \textsf{Process}, \textsf{ShipmentStatus} is a \textsf{State}, \textsf{StatusChange} is a \textsf{StateTransition}, \textsf{TrackingEvent} is an \textsf{Action}, and \textsf{StatusDetail} is a \textsf{Descriptor}. A \textsf{TrackingEvent}, such as a pickup scan, acts on the status the package is leaving and triggers a \textsf{StatusChange}. Each \textsf{StatusDetail} describes a status, for example when and where the package entered it. Figure \ref{fig:PackageDelivery} shows the schema diagram of the module.
+
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.8\textwidth]{patterns/examples/state-transition-example}
+\end{center}
+\caption{Schema Diagram for the PackageDelivery Module. The visual notation is explained in Chapter \ref{chap:prelims}.}
+\label{fig:PackageDelivery}
+\end{figure}
+
+The following data populate the module. They follow one package, \texttt{Pkg001}, from \texttt{PreTransit} to \texttt{Delivered}.
+{\footnotesize
+\begin{verbatim}
+@prefix st:   <https://archive.org/services/purl/domain/modular_ontology_design_library/state-transition#> .
+@prefix pd:   <https://example.org/package-delivery#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+pd:PackageDelivery rdfs:subClassOf st:Process .
+pd:ShipmentStatus  rdfs:subClassOf st:State .
+pd:StatusChange    rdfs:subClassOf st:StateTransition .
+pd:TrackingEvent   rdfs:subClassOf st:Action .
+pd:StatusDetail    rdfs:subClassOf st:Descriptor .
+
+#Process
+pd:Delivery_001 a pd:PackageDelivery ;
+    st:hasState pd:Pkg001_PreTransit , pd:Pkg001_InTransit ,
+                pd:Pkg001_OutForDelivery , pd:Pkg001_Delivered ;
+    st:hasStateTransition pd:Change_1 , pd:Change_2 , pd:Change_3 ;
+    st:hasAction pd:Event_1 , pd:Event_2 , pd:Event_3 .
+
+#Package
+pd:Pkg001 a pd:Package ;
+    st:hasState pd:Pkg001_PreTransit , pd:Pkg001_InTransit ,
+                pd:Pkg001_OutForDelivery , pd:Pkg001_Delivered .
+
+#ShipmentStatus
+pd:Pkg001_PreTransit a pd:ShipmentStatus ;
+    rdfs:label "PreTransit" ;
+    st:hasNextState pd:Pkg001_InTransit ;
+    st:hasDescriptor pd:Detail_1 .
+pd:Pkg001_InTransit a pd:ShipmentStatus ;
+    rdfs:label "InTransit" ;
+    st:hasNextState pd:Pkg001_OutForDelivery ;
+    st:hasDescriptor pd:Detail_2 .
+pd:Pkg001_OutForDelivery a pd:ShipmentStatus ;
+    rdfs:label "OutForDelivery" ;
+    st:hasNextState pd:Pkg001_Delivered ;
+    st:hasDescriptor pd:Detail_3 .
+pd:Pkg001_Delivered a pd:ShipmentStatus ;
+    rdfs:label "Delivered" ;
+    st:hasDescriptor pd:Detail_4 .
+
+#StatusChange
+pd:Change_1 a pd:StatusChange ;
+    st:startsFrom pd:Pkg001_PreTransit ;
+    st:endsAt pd:Pkg001_InTransit .
+pd:Change_2 a pd:StatusChange ;
+    st:startsFrom pd:Pkg001_InTransit ;
+    st:endsAt pd:Pkg001_OutForDelivery .
+pd:Change_3 a pd:StatusChange ;
+    st:startsFrom pd:Pkg001_OutForDelivery ;
+    st:endsAt pd:Pkg001_Delivered .
+
+#TrackingEvent
+pd:Event_1 a pd:TrackingEvent ;
+    rdfs:label "PickupDone" ;
+    st:actsOn pd:Pkg001_PreTransit ;
+    st:Triggers pd:Change_1 .
+pd:Event_2 a pd:TrackingEvent ;
+    rdfs:label "OutForDelivery" ;
+    st:actsOn pd:Pkg001_InTransit ;
+    st:Triggers pd:Change_2 .
+pd:Event_3 a pd:TrackingEvent ;
+    rdfs:label "Delivered" ;
+    st:actsOn pd:Pkg001_OutForDelivery ;
+    st:Triggers pd:Change_3 .
+
+#StatusDetail
+pd:Detail_1 a pd:StatusDetail ;
+    rdfs:label "Nov 28 2026, 14:05 UTC" .
+pd:Detail_2 a pd:StatusDetail ;
+    rdfs:label "Nov 28 2026, 22:40 UTC, Columbus, OH" .
+pd:Detail_3 a pd:StatusDetail ;
+    rdfs:label "Dec 1 2026, 13:20 UTC, Dayton, OH" .
+pd:Detail_4 a pd:StatusDetail ;
+    rdfs:label "Dec 1 2026, 17:48 UTC, Dayton, OH" .
+\end{verbatim}
+}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End Section
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
