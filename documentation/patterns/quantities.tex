@@ -45,6 +45,37 @@ This pattern is heavily adapted from QUDT\footnote{\url{http://www.qudt.org/rele
 \item How long ago was the Mezazoic Era?
 \end{enumerate}
 
+\subsection{Example Module: Mountain Elevation}
+\label{ex:Quantities}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.9\textwidth]{figures/quantity-example}
+\end{center}
+\caption{Schema Diagram for the Mountain Elevation module, an instantiation of the Quantities and Units pattern.}
+\label{fig:MountainElevation}
+\end{figure}
+
+This module specializes the Quantities and Units pattern to describe the elevation of a mountain. \textsf{Elevation} plays the role of \textsf{Quantity} and \textsf{ElevationValue} plays the role of \textsf{QuantityValue}. An elevation is a length measured relative to sea level, so its \textsf{QuantityKind} is always \textsf{Length}, and its unit is restricted to \textsf{LengthUnit} (e.g., meter, foot). Because a single \textsf{Elevation} may have several \textsf{ElevationValue}s, the same height can be recorded in different units.
+
+\begin{verbatim}
+:MountEverest           rdf:type           :Mountain .
+:MountEverest           :hasElevation      :EverestElevation .
+
+:EverestElevation       rdf:type           :Elevation .
+:EverestElevation       :hasQuantityKind   :Length .
+:EverestElevation       :hasQuantityValue  :EverestElevationMeters .
+:EverestElevation       :hasQuantityValue  :EverestElevationFeet .
+
+:EverestElevationMeters rdf:type           :ElevationValue .
+:EverestElevationMeters :hasUnit           :Meter .
+:EverestElevationMeters :hasNumericValue   "8848.86"^^xsd:double .
+
+:EverestElevationFeet   rdf:type           :ElevationValue .
+:EverestElevationFeet   :hasUnit           :Foot .
+:EverestElevationFeet   :hasNumericValue   "29031.7"^^xsd:double .
+\end{verbatim}
+
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % End Section
