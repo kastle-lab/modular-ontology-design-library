@@ -67,6 +67,121 @@ This allows us to express a \textsf{SpatialExtent} as a set of \textsf{Interiors
 \item Where is the largest prairie in the United States?
 \end{enumerate}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Example}
+\label{ex:Spatial}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The \textsf{SpatialExtent} pattern can be instantiated as a module describing the area covered by a metropark: a \textsf{Metropark} \textsf{hasSpatialExtent} some \textsf{SpatialExtent}. The example below uses Carriage Hill MetroPark (Five Rivers MetroParks, Dayton, Ohio). Its boundary is a simplified seven-point approximation, with coordinates in WGS84, the reference system used by GPS and web mapping tools, from which the points were taken. Since the pattern leaves \textsf{Value} abstract, the module specializes it using GeoSPARQL's \texttt{geo:asWKT} property and \texttt{geo:wktLiteral} datatype, with coordinates in longitude-latitude order as WKT requires. Finally, the last \textsf{PIS-SequenceElement} \textsf{hasNext} the first, which closes the boundary and satisfies the axiom that every \textsf{PIS-SequenceElement} has exactly one next element.
+
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.8\textwidth]{figures/spatial-extent-example}
+\end{center}
+\caption{Schema diagram for the Carriage Hill MetroPark module of the Spatial Extent pattern.}
+\label{fig:SpatialExample}
+\end{figure}
+
+
+
+\begin{verbatim}
+@prefix se: <https://archive.org/services/purl/domain/modular_ontology_design_library/spatialextent#> .
+@prefix ex: <http://example.org/carriagehill#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+
+ex:WGS84 a se:ReferenceSystem .
+
+ex:CarriageHillMetropark a ex:Metropark ;
+  ex:hasSpatialExtent ex:CarriageHillExtent .
+
+ex:CarriageHillExtent a se:SpatialExtent ;
+  se:contains ex:CarriageHillInterior .
+
+ex:CarriageHillInterior a se:Interior ;
+  se:isDefinedBy ex:ParkBoundarySequence .
+
+ex:ParkBoundarySequence a se:PIS-Sequence ;
+  se:hasFirst ex:Element1 ;
+  se:hasLast ex:Element7 .
+
+ex:Element1 a se:PIS-SequenceElement ;
+  se:constitudtedBy ex:Point1 ;
+  se:hasNext ex:Element2 .
+
+ex:Point1 a se:PointInSpace ;
+  se:hasValue ex:Point1Value ;
+  se:hasReferenceSystem ex:WGS84 .
+
+ex:Point1Value a se:Value ;
+  geo:asWKT "POINT(-84.09891 39.86808)"^^geo:wktLiteral .
+
+ex:Element2 a se:PIS-SequenceElement ;
+  se:constitudtedBy ex:Point2 ;
+  se:hasNext ex:Element3 .
+
+ex:Point2 a se:PointInSpace ;
+  se:hasValue ex:Point2Value ;
+  se:hasReferenceSystem ex:WGS84 .
+
+ex:Point2Value a se:Value ;
+  geo:asWKT "POINT(-84.09596 39.88968)"^^geo:wktLiteral .
+
+ex:Element3 a se:PIS-SequenceElement ;
+  se:constitudtedBy ex:Point3 ;
+  se:hasNext ex:Element4 .
+
+ex:Point3 a se:PointInSpace ;
+  se:hasValue ex:Point3Value ;
+  se:hasReferenceSystem ex:WGS84 .
+
+ex:Point3Value a se:Value ;
+  geo:asWKT "POINT(-84.08806 39.88910)"^^geo:wktLiteral .
+
+ex:Element4 a se:PIS-SequenceElement ;
+  se:constitudtedBy ex:Point4 ;
+  se:hasNext ex:Element5 .
+
+ex:Point4 a se:PointInSpace ;
+  se:hasValue ex:Point4Value ;
+  se:hasReferenceSystem ex:WGS84 .
+
+ex:Point4Value a se:Value ;
+  geo:asWKT "POINT(-84.07304 39.88458)"^^geo:wktLiteral .
+
+ex:Element5 a se:PIS-SequenceElement ;
+  se:constitudtedBy ex:Point5 ;
+  se:hasNext ex:Element6 .
+
+ex:Point5 a se:PointInSpace ;
+  se:hasValue ex:Point5Value ;
+  se:hasReferenceSystem ex:WGS84 .
+
+ex:Point5Value a se:Value ;
+  geo:asWKT "POINT(-84.06991 39.88149)"^^geo:wktLiteral .
+
+ex:Element6 a se:PIS-SequenceElement ;
+  se:constitudtedBy ex:Point6 ;
+  se:hasNext ex:Element7 .
+
+ex:Point6 a se:PointInSpace ;
+  se:hasValue ex:Point6Value ;
+  se:hasReferenceSystem ex:WGS84 .
+
+ex:Point6Value a se:Value ;
+  geo:asWKT "POINT(-84.07718 39.86842)"^^geo:wktLiteral .
+
+ex:Element7 a se:PIS-SequenceElement ;
+  se:constitudtedBy ex:Point7 ;
+  se:hasNext ex:Element1 .
+
+ex:Point7 a se:PointInSpace ;
+  se:hasValue ex:Point7Value ;
+  se:hasReferenceSystem ex:WGS84 .
+
+ex:Point7Value a se:Value ;
+  geo:asWKT "POINT(-84.08610 39.86713)"^^geo:wktLiteral .
+  
+\end{verbatim}
+
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % End Section
