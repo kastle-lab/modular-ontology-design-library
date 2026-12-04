@@ -1,0 +1,181 @@
+\section{Observation}
+\label{sec:Observation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.8\textwidth]{figures/Observation.jpg}
+\end{center}
+\caption{Schema Diagram for the Observation Pattern. The visual notation is explained in Chapter \ref{chap:prelims}.}
+\label{fig:Observation}
+\end{figure}
+\subsection{Summary}
+\label{sum:Observation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+The Observation pattern models the act of observing something in the world. Sensor, Observation, Sample, and Actuator (SOSA) defines an \textsf{Observation} as the act of
+carrying out a procedure to estimate or calculate the value of a property of a
+\textsf{FeatureOfInterest}. Each observation is linked to the \textsf{Sensor} that
+made it, the \textsf{ObservableProperty} being estimated, the feature that property
+belongs to, and the \textsf{Result} obtained. Separating these elements makes the
+pattern reusable across domains: the same structure can describe a radar gun
+measuring a car's speed, a wearable recording a person's heart rate, or measuring height of a tree.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Axiomatization}
+\label{axs:Observation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+% General
+\textsf{Observation} &\sqsubseteq \text{=1}\textsf{madeObservation}^-\textsf{.Agent} \\
+\textsf{Agent}       &\sqsubseteq\ \geq 0\, \textsf{madeObservation}.\textsf{Observation} \\
+\textsf{Observation} &\sqsubseteq\ \geq 1\,\textsf{hasResult.Result} \\
+\textsf{Result} &\sqsubseteq \text{=1}\textsf{hasResult}^-\textsf{.Observation} \\
+\textsf{Observation} &\sqsubseteq \text{=1}\textsf{hasTemporalExtent.TemporalExtent} \\
+\textsf{Observation} &\sqsubseteq \text{=1}\textsf{hasFeatureOfInterest.FeatureOfInterest} \\
+\textsf{Observation} &\sqsubseteq \text{=1}\textsf{observedProperty.ObservableProperty} \\
+% Domain and Range Restrictions
+\exists\textsf{madeObservation.Observation} &\sqsubseteq \textsf{Agent} \\
+\textsf{Agent} &\sqsubseteq \forall\textsf{madeObservation.Observation} \\
+\exists\textsf{hasResult.Result} &\sqsubseteq \textsf{Observation} \\
+\textsf{Observation} &\sqsubseteq \forall\textsf{hasResult.Result} \\
+\exists\textsf{hasFeatureOfInterest.FeatureOfInterest} &\sqsubseteq \textsf{Observation} \\
+\textsf{Observation} &\sqsubseteq \forall\textsf{hasFeatureOfInterest.FeatureOfInterest} \\
+\exists\textsf{observedProperty.ObservableProperty} &\sqsubseteq \textsf{Observation} \\
+\textsf{Observation} &\sqsubseteq \forall\textsf{observedProperty.ObservableProperty} \\
+% Inverses
+\textsf{madeObservation} &\equiv \textsf{madeBy}^- 
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Explanations}
+\label{exp:Observation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}
+\item Exactly one \textsf{Agent} makes an \textsf{Observation}.
+\item An \textsf{Agent} may make zero or more \textsf{Observation}s.
+\item An \textsf{Observation} has at least one \textsf{Result}.
+\item A \textsf{Result} belongs to exactly one \textsf{Observation}.
+\item An \textsf{Observation} has exactly one \textsf{TemporalExtent}.
+\item An \textsf{Observation} has exactly one \textsf{FeatureOfInterest}.
+\item An \textsf{Observation} observes exactly one \textsf{ObservableProperty}.
+\item Scoped Domain: the scoped domain of \textsf{madeObservation}, scoped by \textsf{Observation}, is \textsf{Agent}.
+\item Scoped Range: the scoped range of \textsf{madeObservation}, scoped by \textsf{Agent}, is \textsf{Observation}.
+\item Scoped Domain: the scoped domain of \textsf{hasResult}, scoped by \textsf{Result}, is \textsf{Observation}.
+\item Scoped Range: the scoped range of \textsf{hasResult}, scoped by \textsf{Observation}, is \textsf{Result}.
+\item Scoped Domain: the scoped domain of \textsf{hasFeatureOfInterest}, scoped by \textsf{FeatureOfInterest}, is \textsf{Observation}.
+\item Scoped Range: the scoped range of \textsf{hasFeatureOfInterest}, scoped by \textsf{Observation}, is \textsf{FeatureOfInterest}.
+\item Scoped Domain: the scoped domain of \textsf{observedProperty}, scoped by \textsf{ObservableProperty}, is \textsf{Observation}.
+\item Scoped Range: the scoped range of \textsf{observedProperty}, scoped by \textsf{Observation}, is \textsf{ObservableProperty}.
+\item Inverse Alias: \textsf{madeBy} is the inverse of \textsf{madeObservation}.
+\end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Use Cases:The Traffic Check Module}
+\label{ssec:use-cases}
+%%%%%%%%%%
+To illustrate the Observation pattern, we instantiate it for a traffic-check
+scenario. A police officer, acting as the \textsf{Agent}, monitors passing
+traffic for possible violations. Each vehicle that passes is a
+\textsf{FeatureOfInterest}, whose characteristics are being
+observed. The officer may examine several characteristics of a vehicle,
+including its speed, its registration status, and the manner in which it is
+driven. These characteristics are modeled as \textsf{ObservableProperty}
+instances. Some observations are made directly by the officer, while others depend on
+an instrument. Speed, for example, is measured with a radar gun for that observation and is operated by the officer. Each act of checking one property of one vehicle is an
+\textsf{Observation}, and it produces a result, such as a recorded speed of
+52~mph or a confirmation that the license plate is validly registered. The schema diagram is as shown in the Figure \ref{fig:TrafficStop}.
+
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.8\textwidth]{figures/TrafficStop.jpg}
+\end{center}
+\caption{Schema Diagram for the Traffic Check. }
+\label{fig:TrafficStop}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Examples}
+\label{ssec:examples}
+The following is the graph created for the dummy data.
+%%%%%%%%%%
+\begin{verbatim}
+    
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tc: <https://kastle-lab.org/trafficcheck#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+tc:officer-2291 a tc:Officer ;
+    tc:made tc:check-plate-0931,
+        tc:check-speed-0815 ;
+    tc:uses tc:radar-17 .
+
+tc:LicensePlate rdfs:subClassOf tc:CheckType .
+
+tc:MilesPerHour a tc:Unit .
+
+tc:Officer rdfs:subClassOf tc:Agent .
+
+tc:Speed rdfs:subClassOf tc:CheckType .
+
+tc:check-plate-0931 a tc:TrafficCheck ;
+    tc:checksFor tc:check-plate-0931-type ;
+    tc:hasFeatureOfInterest tc:vehicle-02 ;
+    tc:hasSpatialExtent tc:loc-brandt-chambersburg ;
+    tc:hasTemporalExtent tc:time-plate-0931 ;
+    tc:isCompliant true .
+
+tc:check-plate-0931-type a tc:LicensePlate .
+
+tc:check-speed-0815-type a tc:Speed .
+
+tc:loc-brandt-chambersburg a tc:SpatialExtent ;
+    tc:hasPlaceName "Brandt Pike at Chambersburg Rd, Huber Heights, OH"^^xsd:string .
+
+tc:loc-i70-exit36 a tc:SpatialExtent ;
+    tc:hasPlaceName "I-70 Eastbound near Exit 36, Huber Heights, OH"^^xsd:string .
+
+tc:radar-17 a tc:RadarGun ;
+    tc:madeObservation tc:check-speed-0815 .
+
+tc:recorded-speed-0815 a tc:RecordedSpeed ;
+    tc:hasSpeed "52"^^xsd:double ;
+    tc:hasUnit tc:MilesPerHour .
+
+tc:time-plate-0931 a tc:TemporalExtent ;
+    tc:hasTime "2026-12-02T09:31:05-05:00"^^xsd:dateTime .
+
+tc:time-speed-0815 a tc:TemporalExtent ;
+    tc:hasTime "2026-12-02T08:14:52-05:00"^^xsd:dateTime .
+
+tc:vehicle-01 a tc:Vehicle .
+
+tc:vehicle-02 a tc:Vehicle .
+
+tc:check-speed-0815 a tc:TrafficCheck ;
+    tc:checksFor tc:check-speed-0815-type ;
+    tc:hasFeatureOfInterest tc:vehicle-01 ;
+    tc:hasSpatialExtent tc:loc-i70-exit36 ;
+    tc:hasTemporalExtent tc:time-speed-0815 ;
+    tc:isCompliant false ;
+    tc:recordsSpeed tc:recorded-speed-0815 .
+
+
+\end{verbatim}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Competency Questions}
+\label{cqs:Observation}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}[label=CQ\arabic*.]
+\item What speed was recorded for a vehicle?
+\item How many checks did each officer make?
+\item Which vehicles failed a traffic check?
+\end{enumerate}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End Section
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
