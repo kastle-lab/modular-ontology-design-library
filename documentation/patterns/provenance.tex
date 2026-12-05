@@ -56,6 +56,54 @@ The \textsf{EntityWithProvenance} class is any item of interest to which a devel
 \item Who provided this research result?
 \end{enumerate}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Example}
+\label{ex:Provenance}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+This example shows how to trace a cleaned survey dataset back to
+the raw responses, the cleaning activity, and the analyst who
+performed the work.
+
+The module follows the Provenance pattern.
+\textsf{CleanedSurveyDataset} and \textsf{RawSurveyResponses}
+specialize \textsf{EntityWithProvenance}. The former represents
+the output dataset, and the latter represents the original set
+of responses. \textsf{DataCleaningActivity} specializes
+\textsf{ProvenanceActivity}, and \textsf{DataAnalyst} specializes
+\textsf{Agent}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\textwidth]{patterns/example/survey-provenance-schema.png}
+\caption{Schema of the Survey Cleaning Provenance module.}
+\label{fig:survey-cleaning-provenance}
+\end{figure}
+
+In this example, the raw campus commute survey contains 120
+responses. Maya, a data analyst, removes five duplicate submissions
+in a cleaning run called \textsf{DuplicateRemovalRun1}. The run
+produces a cleaned dataset with 115 responses. The cleaned dataset
+is derived from the raw responses and is attributed to Maya for
+her work on the cleaned version.
+
+\begin{verbatim}
+@prefix ex: <https://example.org/survey-provenance#> .
+
+ex:Maya a ex:DataAnalyst .
+
+ex:CampusCommuteSurveyRaw a ex:RawSurveyResponses .
+
+ex:DuplicateRemovalRun1 a ex:DataCleaningActivity ;
+    ex:used ex:CampusCommuteSurveyRaw ;
+    ex:performedBy ex:Maya .
+
+ex:CampusCommuteSurveyCleaned a ex:CleanedSurveyDataset ;
+    ex:generatedBy ex:DuplicateRemovalRun1 ;
+    ex:wasDerivedFrom ex:CampusCommuteSurveyRaw ;
+    ex:attributedTo ex:Maya .
+\end{verbatim}
+
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % End Section
