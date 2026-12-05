@@ -47,8 +47,8 @@ There were also some additions and strengthened restrictions for this example:
 - Each record describes exactly one vulnerability.
   - Unambiguously associate reported information with its subject.
 - `hasVulnerabilityIdentifier` associates each vulnerability with exactly one string identifier.
-- `hasCVSSBaseScore` represents the reported severity score as a decimal value between 0 and 10, and
-  exactly one score is required for each CVSS 3.1 base assessment record.
+- `hasCVSSBaseScore` represents the reported severity score as a decimal value between 0 and 10,
+  inclusive, and exactly one score is required for each CVSS 3.1 base assessment record.
 - `hasDateTime` provides a minimal temporal representation as exactly one `xsd:dateTime` value per
   temporal extent.
 - `Agent` and `attributedTo` identify the source responsible for a record, with at least one
@@ -70,7 +70,7 @@ $$ \mathsf{Record} \sqsubseteq {\geq}1\,\mathsf{wasDerivedFrom}.\mathsf{EventRec
 
 $$ \mathsf{EventRecord} \sqsubseteq \mathsf{Record} $$
 
-This leads to the consequence of:
+Together, these axioms entail:
 
 $$ \mathsf{EventRecord} \sqsubseteq {\geq}1\,\mathsf{wasDerivedFrom}.\mathsf{EventRecord} $$
 
@@ -199,8 +199,8 @@ classes are satisfiable, and `AnalysisRecord` is correctly inferred to belong to
 `VulnerabilityAnalysisRecord`.
 
 Temporary copies of the ontology were created to perform additional experiments and to evaluate the
-adapted derivation requirement, with the results below.  Each experiment used Protege's Hermit
-Reasoner to validate the ontology.
+adapted derivation requirement, with the results below.  Each experiment used the HermiT reasoner in
+Protégé to validate the ontology.
 
 | Experiment | Expected Result | Actual Result |
 | --- | --- | --- |
@@ -221,7 +221,7 @@ the following was used:
 wasDerivedFrom some VulnerabilityAnalysisRecord
 ```
 
-These experiments demonstrate that the adaptation permits independently originatng records while
+These experiments demonstrate that the adaptation permits independently originating records while
 preserving mandatory derivation for CVSS assessments.
 
 It should be noted that there were three limitations of this implementation:
@@ -230,7 +230,7 @@ It should be noted that there were three limitations of this implementation:
 - It does not prohibit cyclic or self-referential derivation relationships.
 - It does not enforce that an assessment and its derivation sources describe the same vulnerability.
 
-This are considered reasonable simplifications for an instructional example.
+These are considered reasonable simplifications for an instructional example.
 
 ## References
 
