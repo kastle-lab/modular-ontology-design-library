@@ -1,0 +1,101 @@
+\section{Temporal Extent}
+\label{sec:Temporal}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.8\textwidth]{figures/temporal}
+\end{center}
+\caption{Schema Diagram for Temporal Extent. The visual notation is explained in Chapter \ref{chap:prelims}.}
+\label{fig:Temporal}
+\end{figure}
+\subsection{Summary}
+\label{sum:Temporal}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTimeIntervals}, which may be intervals of non-zero length (i.e. \textsf{TimeIntervals}) or intervals of length 0 (i.e. \textsf{PointsInSpace}).
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Axiomatization}
+\label{axs:Temporal}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{align}
+\textsf{TemporalExtent} &\sqsubset \mathord{=}n \textsf{contains.ComplexTemporalExtent} \\
+\textsf{TimeInterval} &\sqsubset \textsf{ComplexTemporalExtent} \\
+\textsf{TimeInterval} &\sqsubset \mathord{=}1 \textsf{startsFrom.PointInTime} \\
+\textsf{TimeInterval} &\sqsubset \mathord{=}1 \textsf{endsAt.PointInTime} \\
+\textsf{PointInTime} &\sqsubset \textsf{ComplexTemporalExtent} \\
+\textsf{PointInTime} &\sqsubset \mathord{=}1 \textsf{hasReferenceSystem.ReferenceSystem} \\
+\textsf{PointInTime} &\sqsubset \mathord{=}1 \textsf{hasValue.Value}
+\end{align}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Explanations}
+\label{exp:Temporal}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}
+\item Numerical Restriction: a \textsf{TemporalExtent} \textsf{contains} exactly $n$ \textsf{ComplexTemporalExtents}. See below remarks.
+\item Subclass: every \textsf{TimeInterval} is a \textsf{ComplexTemporalExtent}.
+\item Numerical Restriction: a \textsf{TimeInterval} \textsf{startsAt} exactly 1 \textsf{PointInTime}.
+\item Numerical Restriction: a \textsf{TimeInterval} \textsf{endsAt} exactly 1 \textsf{PointInTime}.
+\item Subclass: every \textsf{PointInTime} is a \textsf{ComplexTemporalExtent}.
+\item Numerical Restriction: a \textsf{PointInTime} has exactly 1 \textsf{ReferenceSystem}.
+\item Numerical Restriction: a \textsf{PointInTime} has exactly 1 \textsf{Value}.
+\end{enumerate}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Use Case: Soccer Tournament}
+\label{ssec:use-cases}
+%%%%%%%%%%
+To illustrate the Temporal Extent pattern, I will instantiate it for a soccer game. A single game will occur at a \textsf{PointInTime} meaning that it has a start time and an end time. The total duration of the game is recorded as the \textsf{TimeInterval}. The \textsf{ReferenceSystem} records standardization measures for how the time is recorded. The \textsf{Value} is the notation for the time. 
+
+To further illustrate the Temporal Extent pattern, an instantiation can be recorded about a goal being scored within the game. The goal will be scored at a \textsf{PointInTime} that is recorded as a \textsf{Value}. The \textsf{ReferenceSystem} records standardization measures for how the time is recorded. The reference system can be the match clock, local time, or Coordinated Universal Time. The total duration or \textsf{TimeInterval} may be negligible. 
+
+The schema diagram for the game is  shown in the Figure \ref{fig:SoccerGame_TE.jpg}.
+
+The schema diagram is as shown in the Figure \ref{fig:TrafficStop}.
+
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.8\textwidth]{figures/SoccerGame_TE.jpg}
+\end{center}
+\caption{Schema Diagram for the Soccer Game }
+\label{fig:SoccerGame_TE.jpg}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Examples}
+\label{ssec:examples}
+%%%%%%%%%%
+\begin{verbatim}
+
+@prefix sg: <https://kastle-lab.org/soccergame#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+
+
+
+
+\end{verbatim}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Competency Questions}
+\label{cqs:Temporal}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{enumerate}[CQ1.]
+\item When did the game start?
+\item When did the second half start?
+\item What was the total duration of the game?
+\item What was the total total duration of the first half of the game?
+\item At what time did the player score the goal?
+\end{enumerate}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End Section
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
