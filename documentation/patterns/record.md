@@ -105,3 +105,134 @@ There were a few other small changes too.
   `RecordType`.
   - This example uses an explicit domain of `VulnerabilityRecord` and range of
     `VulnerabilityRecordType`.
+
+## Example Instance Data
+
+To help support this example, fictional instance data is provided in the accompanying `.owl` file
+and below. This sample data includes one software vulnerability, one technical analysis by a
+security researcher, and two assessments by separate organizations that report different CVSS scores
+but derive from the same analysis.
+
+```turtle
+@prefix :    <https://example.org/vulnerability-assessment-record#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Vulnerability
+
+:VulnerabilityA
+    a owl:NamedIndividual, :SoftwareVulnerability ;
+    :hasVulnerabilityIdentifier "DEMO-VULN-001" .
+
+# Record Types
+
+:TechnicalAnalysis
+    a owl:NamedIndividual, :VulnerabilityRecordType .
+
+:CVSS31BaseAssessment
+    a owl:NamedIndividual, :VulnerabilityRecordType ;
+    owl:differentFrom :TechnicalAnalysis .
+
+# Agents
+
+:SecurityResearcher
+    a owl:NamedIndividual, :Agent ;
+    owl:differentFrom :SoftwareVendor .
+
+:SoftwareVendor
+    a owl:NamedIndividual, :Agent .
+
+:NVD
+    a owl:NamedIndividual, :Agent ;
+    owl:differentFrom :SecurityResearcher, :SoftwareVendor .
+
+# Temporal Extents
+
+:AnalysisTime
+    a owl:NamedIndividual, :TemporalExtent ;
+    owl:differentFrom :NVDAssessmentTime, :VendorAssessmentTime ;
+    :hasDateTime "2026-11-10T12:00:00Z"^^xsd:dateTime .
+
+:VendorAssessmentTime
+    a owl:NamedIndividual, :TemporalExtent ;
+    :hasDateTime "2026-11-12T12:00:00Z"^^xsd:dateTime .
+
+:NVDAssessmentTime
+    a owl:NamedIndividual, :TemporalExtent ;
+    owl:differentFrom :VendorAssessmentTime ;
+    :hasDateTime "2026-11-15T12:00:00Z"^^xsd:dateTime .
+
+# Records
+
+:AnalysisRecord
+    a owl:NamedIndividual, :VulnerabilityRecord ;
+    owl:differentFrom :NVDAssessment, :VendorAssessment ;
+    :records :VulnerabilityA ;
+    :hasRecordType :TechnicalAnalysis ;
+    :attributedTo :SecurityResearcher ;
+    :hasTemporalExtent :AnalysisTime .
+
+:VendorAssessment
+    a owl:NamedIndividual, :VulnerabilityRecord ;
+    :records :VulnerabilityA ;
+    :hasRecordType :CVSS31BaseAssessment ;
+    :attributedTo :SoftwareVendor ;
+    :hasTemporalExtent :VendorAssessmentTime ;
+    :wasDerivedFrom :AnalysisRecord ;
+    :hasCVSSBaseScore 6.5 .
+
+:NVDAssessment
+    a owl:NamedIndividual, :VulnerabilityRecord ;
+    owl:differentFrom :VendorAssessment ;
+    :records :VulnerabilityA ;
+    :hasRecordType :CVSS31BaseAssessment ;
+    :attributedTo :NVD ;
+    :hasTemporalExtent :NVDAssessmentTime ;
+    :wasDerivedFrom :AnalysisRecord ;
+    :hasCVSSBaseScore 8.8 .
+```
+
+## Validation and Limitations
+
+Efforts were made to validate this ontology to ensure it is consistent.  All seven named domain
+classes are satisfiable, and `AnalysisRecord` is correctly inferred to belong to
+`VulnerabilityAnalysisRecord`.
+
+Temporary copies of the ontology were created to perform additional experiments and to evaluate the
+adapted derivation requirement, with the results below.  Each experiment used Protege's Hermit
+Reasoner to validate the ontology.
+
+| Experiment | Expected Result | Actual Result |
+| --- | --- | --- |
+| Prohibit derivation sources for a technical analysis record. | Consistent | Consistent |
+| Restore the original unconditional derivation requirement while retaining that prohibition. | Inconsistent | Inconsistent |
+| Remove a CVSS assessment's derivation assertion and prohibit derivation sources. | Inconsistent | Inconsistent |
+
+For each of the respective individuals, the following Manchester syntax restriction was added:
+
+```text
+wasDerivedFrom max 0 owl:Thing
+```
+
+For the unconditional subclass restriction that was temporarily restored in the second experiment,
+the following was used:
+
+```text
+wasDerivedFrom some VulnerabilityAnalysisRecord
+```
+
+These experiments demonstrate that the adaptation permits independently originatng records while
+preserving mandatory derivation for CVSS assessments.
+
+It should be noted that there were three limitations of this implementation:
+
+- It uses individual timestamps rather than the complete MODL Temporal Extent pattern.
+- It does not prohibit cyclic or self-referential derivation relationships.
+- It does not enforce that an assessment and its derivation sources describe the same vulnerability.
+
+This are considered reasonable simplifications for an instructional example.
+
+## References
+
+- [FIRST CVSS v3.1 Specification](https://www.first.org/cvss/v3-1/specification-document)
+- [NIST National Vulnerability Database](https://nvd.nist.gov/)
