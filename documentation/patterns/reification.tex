@@ -3,7 +3,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{figure}[h!]
 \begin{center}
-\includegraphics[width=.7\textwidth]{figures/reification}
+\includegraphics[width=.7\textwidth]{../figures/reification.png}
 \end{center}
 \caption{Schema Diagram for Property Reification. The visual notation is explained in Chapter \ref{chap:prelims}. Additioanlly, we use the dotted line with solid arrow to indicate which property is being reified. This relation has no bearing on the below axioms.}
 \label{fig:Property}
@@ -46,6 +46,25 @@ The axioms below are minimalistic, because it is hard to make claims about the d
 \item From what years was Al Gore Vice President?
 \item What is the unit of measurement was used to weigh the elephant?
 \end{enumerate}
+
+\subsection{Implementation Example}
+\label{reification_example}
+A classic example of reification is the \textsf{AgentRole} pattern (Section 
+\ref{sec:AgentRole}). In this case, we have a \textsf{Person} that is related 
+to a \textsf{Company} via some \textsf{role}.
+\begin{center}
+    \includegraphics[width=.7\textwidth]{../figures/reification_example0.png}    
+\end{center}
+
+The role is reified and contextual information is attached to it. In this case,
+ the context is the time period during which the person held that role. Note
+ that the schema diagram below is provided to match the reification diagram above.
+ The AgentRole pattern is modified and generalized from Person to Agent for the 
+ user's readability and use.
+\begin{center}
+    \includegraphics[width=.7\textwidth]{../figures/reification_example1.png}    
+\end{center}
+
 
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
