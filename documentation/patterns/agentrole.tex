@@ -58,6 +58,45 @@ The \textsf{AgentRole} pattern is essentially a reification of association with 
 \item Who was on the World Cup winning team in 2017?
 \end{enumerate}
 
+\subsection{Example}
+\label{ex:AgentRole}
+This example shows how a person holds a software engineer role at a
+company. The person performs the role, the company provides it, and
+the role has a time period.
+
+The module follows the AgentRole pattern. \textsf{Person} takes the
+place of \textsf{Agent}, \textsf{SoftwareEngineerRole} specializes
+\textsf{AgentRole}, and \textsf{Organization} takes the place of
+\textsf{Thing}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.82\textwidth]{patterns/example/agent-role-schema.png}
+\caption{Schema of the Software Engineer Role module.}
+\label{fig:software-engineer-role}
+\end{figure}
+
+In this example, Alex works as a software engineer at Google.
+Alex is the person, Google is the organization, and
+\textsf{AlexEngineerRole} represents Alex's specific role at Google.
+\textsf{AlexEmploymentPeriod} represents the time Alex holds that role.
+
+
+\begin{verbatim}
+    @prefix job: <http://w3id.org/job#> .
+
+    job:Alex a job:Person ;
+        job:performsAgentRole job:AlexEngineerRole .
+
+    job:Google a job:Organization ;
+        job:providesAgentRole job:AlexEngineerRole .
+
+    job:AlexEngineerRole a job:SoftwareEngineerRole ;
+        job:hasTemporalExtent job:AlexEmploymentPeriod .
+
+    job:AlexEmploymentPeriod a job:TemporalExtent .
+\end{verbatim}
+
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % End Section
