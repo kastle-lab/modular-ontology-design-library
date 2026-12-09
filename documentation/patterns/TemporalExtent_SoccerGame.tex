@@ -46,13 +46,11 @@ A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTimeInterval
 \subsection{Use Case: Soccer Tournament}
 \label{ssec:use-cases}
 %%%%%%%%%%
-To illustrate the Temporal Extent pattern, I will instantiate it for a soccer game. A single game will occur at a \textsf{PointInTime} meaning that it has a start time and an end time. The total duration of the game is recorded as the \textsf{TimeInterval}. The \textsf{ReferenceSystem} records standardization measures for how the time is recorded. The \textsf{Value} is the notation for the time. 
+To illustrate the Temporal Extent pattern, I will instantiate it for a soccer game. A single game will start at a \textsf{PointInTime} and end at a \textsf{PointInTime}. The total duration of the game is recorded as the \textsf{TimeInterval}. The \textsf{ReferenceSystem} records standardization measures for how the time is recorded. The \textsf{Value} is the notation for the time. 
 
 To further illustrate the Temporal Extent pattern, an instantiation can be recorded about a goal being scored within the game. The goal will be scored at a \textsf{PointInTime} that is recorded as a \textsf{Value}. The \textsf{ReferenceSystem} records standardization measures for how the time is recorded. The reference system can be the match clock, local time, or Coordinated Universal Time. The total duration or \textsf{TimeInterval} may be negligible. 
 
 The schema diagram for the game is  shown in the Figure \ref{fig:SoccerGame_TE.jpg}.
-
-The schema diagram is as shown in the Figure \ref{fig:TrafficStop}.
 
 \begin{figure}[h!]
 \begin{center}
@@ -70,12 +68,34 @@ The schema diagram is as shown in the Figure \ref{fig:TrafficStop}.
 %%%%%%%%%%
 \begin{verbatim}
 
-@prefix sg: <https://kastle-lab.org/soccergame#> .
+@prefix g:    <https://kastle-lab.org/soccergame#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
-@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
+g:gameExtent    a g:TemporalExtent ;
+                g:contains g:gameInterval .
 
+g:gameInterval  a g:TimeInterval ;
+                g:startsAt g:kickoff ;
+                g:endsAt   g:finalWhistle .
+
+g:kickoff       a g:PointInTime ;
+                g:hasReferenceSystem g:UTC ;
+                g:hasValue g:kickoffValue .
+
+g:finalWhistle  a g:PointInTime ;
+                g:hasReferenceSystem g:UTC ;
+                g:hasValue g:finalWhistleValue .
+
+g:UTC           a g:ReferenceSystem ;
+                rdfs:label "Coordinated Universal Time" .
+
+g:kickoffValue       a g:Value ;
+                     g:hasLiteral "2026-12-01T01:15:00Z"^^xsd:dateTime .
+
+g:finalWhistleValue  a g:Value ;
+                     g:hasLiteral "2026-12-01T02:52:00Z"^^xsd:dateTime .
 
 
 \end{verbatim}
@@ -88,8 +108,9 @@ The schema diagram is as shown in the Figure \ref{fig:TrafficStop}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{enumerate}[CQ1.]
 \item When did the game start?
-\item When did the second half start?
 \item What was the total duration of the game?
+\item When did the game end?
+
 \item What was the total total duration of the first half of the game?
 \item At what time did the player score the goal?
 \end{enumerate}
