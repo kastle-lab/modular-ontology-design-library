@@ -43,12 +43,10 @@ A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTimeInterval
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Use Case: Soccer Tournament}
+\subsection{Use Case: Soccer Game}
 \label{ssec:use-cases}
 %%%%%%%%%%
-To illustrate the Temporal Extent pattern, I will instantiate it for a soccer game. A single game will start at a \textsf{PointInTime} and end at a \textsf{PointInTime}. The total duration of the game is recorded as the \textsf{TimeInterval}. The \textsf{ReferenceSystem} records standardization measures for how the time is recorded. The \textsf{Value} is the notation for the time. 
-
-To further illustrate the Temporal Extent pattern, an instantiation can be recorded about a goal being scored within the game. The goal will be scored at a \textsf{PointInTime} that is recorded as a \textsf{Value}. The \textsf{ReferenceSystem} records standardization measures for how the time is recorded. The reference system can be the match clock, local time, or Coordinated Universal Time. The total duration or \textsf{TimeInterval} may be negligible. 
+To illustrate the Temporal Extent pattern, I will instantiate it for a soccer game. The game is modeled as a \textsf{ComplexTemporalExtent} that contains a \textsf{GameInterval}, which starts at one \textsf{GameEventTime} (the kickoff) and ends at a later \textsf{GameEventTime} (the final whistle). The duration of the game is the elapsed time between these two events. The \textsf{ReferenceSystem} identifies the time standard in which the values are expressed; Coordinated Universal Time (UTC) is used for this instantiation. The value of each \textsf{GameEventTime} is an \textsf{xsd:dateTime} literal.
 
 The schema diagram for the game is  shown in the Figure \ref{fig:SoccerGame_TE.jpg}.
 
@@ -73,18 +71,18 @@ The schema diagram for the game is  shown in the Figure \ref{fig:SoccerGame_TE.j
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-g:gameExtent    a g:TemporalExtent ;
-                g:contains g:gameInterval .
+g:gameExtent    a g:ComplexTemporalExtent ;
+                g:contains g:GameInterval .
 
-g:gameInterval  a g:TimeInterval ;
+g:GameInterval  a g:GameInterval ;
                 g:startsAt g:kickoff ;
                 g:endsAt   g:finalWhistle .
 
-g:kickoff       a g:PointInTime ;
+g:kickoff       a g:GameEventTime ;
                 g:hasReferenceSystem g:UTC ;
                 g:hasValue g:kickoffValue .
 
-g:finalWhistle  a g:PointInTime ;
+g:finalWhistle  a g:GameEventTime ;
                 g:hasReferenceSystem g:UTC ;
                 g:hasValue g:finalWhistleValue .
 
