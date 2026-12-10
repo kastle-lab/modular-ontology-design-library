@@ -13,6 +13,8 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 The \textsf{ParticipantRole} Pattern is a specialization of the \textsf{AgentRole} Pattern, which can be found in Section \ref{sec:AgentRole}; many axioms are inherited due to this. We include it for convenience as it occurs frequently in our modelling experiences. This pattern has additional synergies with the \textsf{Event} Pattern \cite{event,enslave}.
 
+\textsf{AgentRole} separates an actor from a role. For example, a person can hold the role of president. In \textsf{AgentRole}, a \textsf{Thing} provides the role. In \textsf{ParticipantRole}, an \textsf{Event} provides the role, associating it with a specific activity and time frame.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Axiomatization}
 \label{axs:ParticipantRole}
@@ -62,6 +64,39 @@ The \textsf{ParticipantRole} Pattern is a specialization of the \textsf{AgentRol
 \item Which students attended the lecture?
 \item Who were the passengers on the cruise?
 \end{enumerate}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Example Module: Sports Team Members}
+\label{ex:ParticipantRole}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{figure}[h!]
+\begin{center}
+\includegraphics[width=.9\textwidth]{figures/participantRoleExample.png}
+\end{center}
+\caption{Schema Diagram for the Sports Team Members module, an instantiation of the ParticipantRole pattern.}
+\label{fig:SportsTeamMembers}
+\end{figure}
+
+A person can be considered a playing member of a sports team while the team is actively participating in a game, such as a pickup soccer game. The team member is the \textsf{Agent}, the game is the \textsf{Event}, the position played is the \textsf{ParticipantRole}, and the length of the game is the \textsf{TemporalExtent}.
+
+Marshawn Lynch was a running back (RB) for the Seattle Seahawks from 2010--2015. Running back was his usual position regardless of team, so the \textsf{AgentRole} pattern can describe that aspect of his career. The \textsf{ParticipantRole} pattern can describe his role in specific Seahawks games while he was on the roster, since each game is an event with a specific temporal extent.
+
+\begin{verbatim}
+NFLPlayer: "Marshawn Lynch"
+NFLGame: "Seattle Seahawks vs. San Francisco 49ers
+          (Jan. 19, 2014 NFC Championship)"
+InGameFieldPosition: "Running Back"
+GameDuration: 3hrs 14mins
+\end{verbatim}
+
+\subsubsection{Example Competency Questions}
+\begin{enumerate}[CQ1.]
+\item Which Seahawks team members played in the last game?
+\item What position did Marshawn Lynch play in the Seattle vs. 49ers game?
+\item What games did Marshawn Lynch participate in during the 2010--2011 Seahawks season?
+\end{enumerate}
+
+\emph{Author: Rachael Ballentine (CS7810 F26)}
 
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
