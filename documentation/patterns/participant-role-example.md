@@ -8,7 +8,7 @@ For example, Marshawn Lynch was a Running Back (RB) for the Seattle Seahawks fro
 
 
 ### Example Schema
-![ParticipantRole-Example](participantRoleExample.png)
+![ParticipantRole-Example](../figures/participantRoleExample.png)
 
 ### Example Data
 ```
