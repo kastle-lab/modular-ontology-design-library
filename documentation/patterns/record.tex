@@ -1,0 +1,241 @@
+\section{Record}
+\label{sec:Record}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Summary}
+\label{sum:Record}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Axiomatization}
+\label{axs:Record}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Explanations}
+\label{exp:Record}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Competency Questions}
+\label{cqs:Record}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Example Module: Vulnerability Assessment Record}
+\label{ex:Record}
+
+\subsubsection{Introduction and Motivation}
+
+This example uses software vulnerability assessments to demonstrate how to apply the MODL Record pattern. Multiple sources may report differing or conflicting information about the same vulnerability. The Record pattern represents each report as a distinct record associated with that vulnerability, preserving each report's information.
+
+\subsubsection{Schema Diagrams}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.8\textwidth]{figures/record-pattern-reference.pdf}
+\caption{Schema diagram for the original MODL Record pattern.}
+\label{fig:Record}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/vulnerability-assessment-record.pdf}
+\caption{Schema diagram for the Vulnerability Assessment Record module.}
+\label{fig:VulnerabilityAssessmentRecord}
+\end{figure}
+
+Figure~\ref{fig:Record} shows the \href{../modl/record/}{original MODL Record pattern}. Figure~\ref{fig:VulnerabilityAssessmentRecord} shows the instantiated module.
+
+\begin{itemize}
+\item \href{figures/figure-sources/vulnerability-assessment-record.graphml}{Editable GraphML diagram}
+\item \href{patterns/examples/vulnerability-assessment-record.owl}{OWL ontology and example data}
+\end{itemize}
+
+\subsubsection{Pattern Instantiation}
+
+\paragraph{Class Mapping}
+
+The example maps the original Record pattern classes as follows.
+
+\begin{center}
+\begin{tabular}{ll}
+\textbf{Original class} & \textbf{Instantiated class} \\
+\hline
+\textsf{Record} & \textsf{VulnerabilityRecord} \\
+\textsf{EventRecord} & \textsf{VulnerabilityAnalysisRecord} \\
+\textsf{RecordType} & \textsf{VulnerabilityRecordType} \\
+\textsf{TemporalExtent} & \textsf{TemporalExtent} \\
+\textsf{EntityWithProvenance} & \textsf{EntityWithProvenance} \\
+\end{tabular}
+\end{center}
+
+The module specializes the range of \textsf{records} from \textsf{owl:Thing} to \textsf{SoftwareVulnerability}. All four original object properties retain their names.
+
+\paragraph{Domain-Specific Extensions}
+
+\begin{itemize}
+\item Each record describes exactly one vulnerability, which unambiguously associates the reported information with its subject.
+\item \textsf{hasVulnerabilityIdentifier} associates each vulnerability with exactly one string identifier.
+\item \textsf{hasCVSSBaseScore} represents reported severity as a decimal value from 0 to 10, inclusive. Each CVSS 3.1 base assessment record requires exactly one score.
+\item \textsf{hasDateTime} provides a minimal temporal representation with exactly one \textsf{xsd:dateTime} value per temporal extent.
+\item \textsf{Agent} and \textsf{attributedTo} identify the source responsible for a record. Each record has at least one responsible agent.
+\item Disjointness axioms separate records from vulnerabilities, record types, and temporal extents.
+\item The record type determines the automatic classification of technical analysis records.
+\end{itemize}
+
+\paragraph{Provenance Adaptation}
+
+The original pattern requires every \textsf{Record} to derive from an \textsf{EventRecord}. Because \textsf{EventRecord} is a subclass of \textsf{Record}, it inherits that requirement. This prevents representing an independently originating record with explicitly absent derivation provenance.
+
+The \href{https://github.com/kastle-lab/modular-ontology-design-library/blob/master/modl/record/record.owl}{original Record ontology} contains these axioms.
+
+\begin{align*}
+\mathsf{Record} &\sqsubseteq {\geq}1\,\mathsf{wasDerivedFrom}.\mathsf{EventRecord} \\
+\mathsf{EventRecord} &\sqsubseteq \mathsf{Record}
+\end{align*}
+
+Together, they entail
+\[
+\mathsf{EventRecord} \sqsubseteq {\geq}1\,\mathsf{wasDerivedFrom}.\mathsf{EventRecord}.
+\]
+
+A finite, terminating acyclic derivation chain violates this requirement. The original pattern remains consistent because it permits cyclic and self-referential derivation relationships.
+
+The adapted axiom scopes the requirement to records of type \textsf{CVSS31BaseAssessment}.
+
+\[
+\begin{aligned}
+&\mathsf{VulnerabilityRecord} \\
+&\quad \sqcap \exists\mathsf{hasRecordType}.\{\mathsf{CVSS31BaseAssessment}\} \\
+&\sqsubseteq \exists\mathsf{wasDerivedFrom}.\mathsf{VulnerabilityAnalysisRecord}
+\end{aligned}
+\]
+
+Technical analysis records may exist without preceding derivation sources. CVSS assessment records must still derive from at least one technical analysis record.
+
+The original pattern uses scoped restrictions on \textsf{hasRecordType} and leaves the global range of \textsf{wasDerivedFrom} unspecified. It uses \textsf{Record} as the filler of the domain-like axiom for \textsf{hasRecordType}. The instantiated module uses global property ranges and, where appropriate, global domains. It gives \textsf{hasRecordType} an explicit domain of \textsf{VulnerabilityRecord} and range of \textsf{VulnerabilityRecordType}.
+
+\subsubsection{Example Instance Data}
+
+The accompanying OWL file and the Turtle below contain fictional instance data. The example has one software vulnerability, one technical analysis by a security researcher, and two assessments from separate organizations. The assessments report different CVSS scores and derive from the same analysis.
+
+{\small
+\begin{verbatim}
+@prefix :    <https://example.org/vulnerability-assessment-record#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Vulnerability
+
+:VulnerabilityA
+    a owl:NamedIndividual, :SoftwareVulnerability ;
+    :hasVulnerabilityIdentifier "DEMO-VULN-001" .
+
+# Record Types
+
+:TechnicalAnalysis
+    a owl:NamedIndividual, :VulnerabilityRecordType .
+
+:CVSS31BaseAssessment
+    a owl:NamedIndividual, :VulnerabilityRecordType ;
+    owl:differentFrom :TechnicalAnalysis .
+
+# Agents
+
+:SecurityResearcher
+    a owl:NamedIndividual, :Agent ;
+    owl:differentFrom :SoftwareVendor .
+
+:SoftwareVendor
+    a owl:NamedIndividual, :Agent .
+
+:NVD
+    a owl:NamedIndividual, :Agent ;
+    owl:differentFrom :SecurityResearcher, :SoftwareVendor .
+
+# Temporal Extents
+
+:AnalysisTime
+    a owl:NamedIndividual, :TemporalExtent ;
+    owl:differentFrom :NVDAssessmentTime, :VendorAssessmentTime ;
+    :hasDateTime "2026-11-10T12:00:00Z"^^xsd:dateTime .
+
+:VendorAssessmentTime
+    a owl:NamedIndividual, :TemporalExtent ;
+    :hasDateTime "2026-11-12T12:00:00Z"^^xsd:dateTime .
+
+:NVDAssessmentTime
+    a owl:NamedIndividual, :TemporalExtent ;
+    owl:differentFrom :VendorAssessmentTime ;
+    :hasDateTime "2026-11-15T12:00:00Z"^^xsd:dateTime .
+
+# Records
+
+:AnalysisRecord
+    a owl:NamedIndividual, :VulnerabilityRecord ;
+    owl:differentFrom :NVDAssessment, :VendorAssessment ;
+    :records :VulnerabilityA ;
+    :hasRecordType :TechnicalAnalysis ;
+    :attributedTo :SecurityResearcher ;
+    :hasTemporalExtent :AnalysisTime .
+
+:VendorAssessment
+    a owl:NamedIndividual, :VulnerabilityRecord ;
+    :records :VulnerabilityA ;
+    :hasRecordType :CVSS31BaseAssessment ;
+    :attributedTo :SoftwareVendor ;
+    :hasTemporalExtent :VendorAssessmentTime ;
+    :wasDerivedFrom :AnalysisRecord ;
+    :hasCVSSBaseScore 6.5 .
+
+:NVDAssessment
+    a owl:NamedIndividual, :VulnerabilityRecord ;
+    owl:differentFrom :VendorAssessment ;
+    :records :VulnerabilityA ;
+    :hasRecordType :CVSS31BaseAssessment ;
+    :attributedTo :NVD ;
+    :hasTemporalExtent :NVDAssessmentTime ;
+    :wasDerivedFrom :AnalysisRecord ;
+    :hasCVSSBaseScore 8.8 .
+\end{verbatim}
+}
+
+\subsubsection{Validation and Limitations}
+
+All seven named domain classes are satisfiable, and \textsf{AnalysisRecord} is correctly inferred to belong to \textsf{VulnerabilityAnalysisRecord}. The original example reports three experiments on temporary copies of the ontology using the HermiT reasoner in Protégé.
+
+\begin{center}
+\begin{tabular}{@{}p{.54\textwidth}p{.19\textwidth}p{.19\textwidth}@{}}
+\textbf{Experiment} & \textbf{Expected result} & \textbf{Actual result} \\
+\hline
+Prohibit derivation sources for a technical analysis record. & Consistent & Consistent \\[.4em]
+Restore the original unconditional derivation requirement while retaining that prohibition. & Inconsistent & Inconsistent \\[.4em]
+Remove a CVSS assessment's derivation assertion and prohibit derivation sources. & Inconsistent & Inconsistent \\
+\end{tabular}
+\end{center}
+
+Each experiment added the following Manchester syntax restriction to the respective individual.
+
+\begin{verbatim}
+wasDerivedFrom max 0 owl:Thing
+\end{verbatim}
+
+The second experiment temporarily restored this unconditional subclass restriction.
+
+\begin{verbatim}
+wasDerivedFrom some VulnerabilityAnalysisRecord
+\end{verbatim}
+
+These experiments show that the adaptation permits independently originating records and preserves mandatory derivation for CVSS assessments.
+
+The example uses individual timestamps in place of the complete MODL Temporal Extent pattern. It permits cyclic and self-referential derivation relationships. An assessment's derivation sources can describe a different vulnerability. These are simplifications for an instructional example.
+
+\subsubsection{References}
+
+\begin{itemize}
+\item \href{https://www.first.org/cvss/v3-1/specification-document}{FIRST CVSS v3.1 Specification}
+\item \href{https://nvd.nist.gov/}{NIST National Vulnerability Database}
+\end{itemize}
+
+\newpage
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% End Section
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

@@ -21,7 +21,7 @@ vulnerability, preserving their respective information without conflating it.
 ![Vulnerability Assessment Record schema](../figures/vulnerability-assessment-record.svg)
 
 - [Editable GraphML diagram](../figures/figure-sources/vulnerability-assessment-record.graphml)
-- [OWL ontology and example data](./vulnerability-assessment-record.owl)
+- [OWL ontology and example data](./examples/vulnerability-assessment-record.owl)
 
 ## Pattern Instantiation
 
