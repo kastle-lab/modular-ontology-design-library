@@ -1,3 +1,6 @@
+import re
+
+
 pattern_name = input("Enter name of pattern (include capitalization): ").strip()
 file_name = input("Enter name for file (pattern_name used as default): ").strip()
 figure_name = input("Enter figurename (Enter nothing for placeholder image): ").strip()
@@ -8,7 +11,8 @@ if figure_name == "":
 if file_name == "":
     file_name = pattern_name
 
-file_name = file_name.lower();
+file_name = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", "-", file_name)
+file_name = re.sub(r"[\s_-]+", "-", file_name).strip("-").lower()
 
 loc_file_name = "patterns/{file_name}".format(file_name=file_name)
 file_name = "../patterns/" + file_name + ".tex"
