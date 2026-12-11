@@ -46,7 +46,9 @@ A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTimeInterval
 \subsection{Use Case: Soccer Game}
 \label{ssec:use-cases}
 %%%%%%%%%%
-To illustrate the Temporal Extent pattern, I instantiate it for a soccer game. The game is modeled as a \textsf{GameExtent}, an instantiation of \textsf{ComplexTemporalExtent}. The \textsf{GameExtent} contains a \textsf{GameInterval}, an instantiation of \textsf{TimeInterval}. The \textsf{GameInterval} starts and ends at two points in time: the kickoff and the final whistle. Each is an instantiation of \textsf{PointInTime} called a \textsf{GameEventTime}. The value of each \textsf{GameEventTime} is a \textsf{xsd:dateTime} literal. The \textsf{ReferenceSystem} identifies the time standard in which the values are expressed; Coordinated Universal Time (UTC) is used for this instantiation.
+To illustrate the Temporal Extent pattern, I instantiate it for a soccer game. The game is modeled as a \textsf{GameExtent}, an instantiation of \textsf{TemporalExtent}. A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTimeIntervals}, which may be intervals of non-zero length (i.e. \textsf{TimeIntervals}) or intervals of length 0 (i.e. \textsf{PointsInTime}). For this instantiation, \textsf{ComplexTimeIntervals} will be instantiated as \textsf{ComplexGameIntervals} and \textsf{GameEventTime} is an instantiation for \textsf{PointsInTime}. Each 
+
+The \textsf{GameExtent} contains a \textsf{GameInterval}, an instantiation of \textsf{TimeInterval}. The \textsf{GameInterval} starts and ends at two points in time: the kickoff and the final whistle. Each is an instantiation of \textsf{PointInTime} called a \textsf{GameEventTime}. The value of each \textsf{GameEventTime} is a \textsf{xsd:dateTime} literal. The \textsf{ReferenceSystem} identifies the time standard in which the values are expressed; Coordinated Universal Time (UTC) is used for this instantiation.
 
 The graph can be materialized by providing the times of the kickoff and final whistle of a soccer game within a dataset. The length of the interval can be derived from these two times.
 
