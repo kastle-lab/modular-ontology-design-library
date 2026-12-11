@@ -47,7 +47,7 @@ A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTimeInterval
 \label{ssec:use-cases}
 %%%%%%%%%%
 
-To illustrate the Temporal Extent pattern, I will instantiate it for a soccer game. The game is modeled as a \textsf{GameExtent}, an instantiation of \textsf{TemporalExtent}. A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTemporalExtents}, which may be intervals of non-zero length (i.e., \textsf{TimeIntervals}) or points in time, which are intervals of length 0 (i.e., \textsf{PointInTime}). For this instantiation, \textsf{ComplexTemporalExtent} is instantiated as \textsf{ComplexGameExtent}, \textsf{TimeInterval} is instantiated as \textsf{GameInterval}, and \textsf{PointInTime} is instantiated as \textsf{GameEventTime}. Each \textsf{GameInterval} starts at and ends at a \textsf{GameEventTime}. Each \textsf{GameEventTime} has a \textsf{Value} whose literal is an \textsf{xsd:dateTime}. The \textsf{ReferenceSystem} identifies the time standard in which the values are expressed. Coordinated Universal Time (UTC) is used for this instantiation.
+To illustrate the Temporal Extent pattern, I will instantiate it for a soccer game. The game is modeled as a \textsf{SoccerGameExtent}, an instantiation of \textsf{TemporalExtent}. A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTemporalExtents}, which may be intervals of non-zero length (i.e., \textsf{TimeIntervals}) or points in time, which are intervals of length 0 (i.e., \textsf{PointInTime}). For this instantiation, \textsf{ComplexTemporalExtent} is instantiated as \textsf{ComplexGameExtent}, \textsf{TimeInterval} is instantiated as \textsf{GameInterval}, and \textsf{PointInTime} is instantiated as \textsf{GameEventTime}. Each \textsf{GameInterval} starts at and ends at a \textsf{GameEventTime}. Each \textsf{GameEventTime} has a \textsf{Value} whose literal is an \textsf{xsd:dateTime}. The \textsf{ReferenceSystem} identifies the time standard in which the values are expressed. Coordinated Universal Time (UTC) is used for this instantiation.
 
 The graph can be materialized by providing the start time of the game, the end time of the first half, the start time of the second half, and the end time of the game. The start and end times of the game are shared with the first half and the second half, respectively, so these four time values form the start and end points of the full game interval, the first half interval, and the second half interval. Instantaneous events include a goal being scored or a yellow or red card being shown. The time values for these events can also be used to materialize the graph, with each \textsf{GameEventTime} representing the time of its event.
 
@@ -74,7 +74,7 @@ The schema diagram for the game is shown in Figure~\ref{fig:SoccerGame_TE}.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-g:game1         a g:GameExtent ;
+g:game1         a g:SoccerGameExtent ;
                 g:contains g:fullGame, 
                            g:firstHalf, 
                            g:secondHalf, 
