@@ -46,11 +46,11 @@ A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTimeInterval
 \subsection{Use Case: Soccer Game}
 \label{ssec:use-cases}
 %%%%%%%%%%
-To illustrate the Temporal Extent pattern, I instantiate it for a soccer game. The game is modeled as a \textsf{GameExtent}, an instantiation of \textsf{ComplexTemporalExtent}. The \textsf{GameExtent} contains a \textsf{GameInterval}, an instantiation of \textsf{TimeInterval}. The \textsf{GameInterval} starts and ends at two points in time: the kickoff and the final whistle. Each is an instantiation of \textsf{PointInTime} called a \textsf{GameEventTime}. The value of each \textsf{GameEventTime} is an \textsf{xsd:dateTime} literal. The \textsf{ReferenceSystem} identifies the time standard in which the values are expressed; Coordinated Universal Time (UTC) is used for this instantiation.
+To illustrate the Temporal Extent pattern, I instantiate it for a soccer game. The game is modeled as a \textsf{GameExtent}, an instantiation of \textsf{ComplexTemporalExtent}. The \textsf{GameExtent} contains a \textsf{GameInterval}, an instantiation of \textsf{TimeInterval}. The \textsf{GameInterval} starts and ends at two points in time: the kickoff and the final whistle. Each is an instantiation of \textsf{PointInTime} called a \textsf{GameEventTime}. The value of each \textsf{GameEventTime} is a \textsf{xsd:dateTime} literal. The \textsf{ReferenceSystem} identifies the time standard in which the values are expressed; Coordinated Universal Time (UTC) is used for this instantiation.
 
-The graph can be materialized by providing the times of the kickoff and final whistle of each soccer game in the dataset.
+The graph can be materialized by providing the times of the kickoff and final whistle of a soccer game within a dataset. The length of the interval can be derived from these two times.
 
-The schema diagram for the game is  shown in the Figure \ref{fig:SoccerGame_TE.jpg}.
+The schema diagram for the game is shown in the Figure \ref{fig:SoccerGame_TE.jpg}.
 
 \begin{figure}[h!]
 \begin{center}
