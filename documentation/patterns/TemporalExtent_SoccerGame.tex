@@ -46,19 +46,19 @@ A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTimeInterval
 \subsection{Use Case: Soccer Game}
 \label{ssec:use-cases}
 %%%%%%%%%%
-To illustrate the Temporal Extent pattern, I instantiate it for a soccer game. The game is modeled as a \textsf{GameExtent}, an instantiation of \textsf{TemporalExtent}. A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTimeIntervals}, which may be intervals of non-zero length (i.e. \textsf{TimeIntervals}) or intervals of length 0 (i.e. \textsf{PointsInTime}). For this instantiation, \textsf{ComplexTimeIntervals} will be instantiated as \textsf{ComplexGameIntervals} and \textsf{GameEventTime} is an instantiation for \textsf{PointsInTime}. Each 
 
-The \textsf{GameExtent} contains a \textsf{GameInterval}, an instantiation of \textsf{TimeInterval}. The \textsf{GameInterval} starts and ends at two points in time: the kickoff and the final whistle. Each is an instantiation of \textsf{PointInTime} called a \textsf{GameEventTime}. The value of each \textsf{GameEventTime} is a \textsf{xsd:dateTime} literal. The \textsf{ReferenceSystem} identifies the time standard in which the values are expressed; Coordinated Universal Time (UTC) is used for this instantiation.
+To illustrate the Temporal Extent pattern, I will instantiate it for a soccer game. The game is modeled as a \textsf{GameExtent}, an instantiation of \textsf{TemporalExtent}. A \textsf{TemporalExtent} is composed of a number of \textsf{ComplexTemporalExtents}, which may be intervals of non-zero length (i.e., \textsf{TimeIntervals}) or points in time, which are intervals of length 0 (i.e., \textsf{PointInTime}). For this instantiation, \textsf{TimeInterval} is instantiated as \textsf{GameInterval}, and \textsf{PointInTime} is instantiated as \textsf{GameEventTime}. Each \textsf{GameInterval} starts at and ends at a \textsf{GameEventTime}. Each \textsf{GameEventTime} has a \textsf{Value} whose literal is an \textsf{xsd:dateTime}. The \textsf{ReferenceSystem} identifies the time standard in which the values are expressed. Coordinated Universal Time (UTC) is used for this instantiation.
 
-The graph can be materialized by providing the times of the kickoff and final whistle of a soccer game within a dataset. The length of the interval can be derived from these two times.
+The graph can be materialized by providing the start time of the game, the end time of the first half, the start time of the second half, and the end time of the game. The start and end times of the game are shared with the first half and the second half, respectively, so these four time values form the start and end points of the full game interval, the first half interval, and the second half interval. Instantaneous events include a goal being scored or a yellow or red card being shown. The time values for these events can also be used to materialize the graph, with each \textsf{GameEventTime} representing the time of its event.
 
-The schema diagram for the game is shown in the Figure \ref{fig:SoccerGame_TE.jpg}.
+The schema diagram for the game is shown in Figure~\ref{fig:SoccerGame_TE}.
+
 
 \begin{figure}[h!]
 \begin{center}
-\includegraphics[width=.8\textwidth]{figures/SoccerGame_TE.jpg}
+\includegraphics[width=.8\textwidth]{figures/SoccerGame_TE}
 \end{center}
-\caption{Schema Diagram for the Temporal Extent Pattern instantiated for a Soccer Game }
+\caption{Schema Diagram for the Temporal Extent Pattern instantiated for a Soccer Game}
 \label{fig:SoccerGame_TE.jpg}
 \end{figure}
 
@@ -74,30 +74,73 @@ The schema diagram for the game is shown in the Figure \ref{fig:SoccerGame_TE.jp
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
 
-g:gameExtent    a g:ComplexTemporalExtent ;
-                g:contains g:GameInterval .
+g:game1         a g:GameExtent ;
+                g:contains g:fullGame, 
+                           g:firstHalf, 
+                           g:secondHalf, 
+                           g:goal1, 
+                           g:yellowCard1 .
 
-g:GameInterval  a g:GameInterval ;
-                g:startsAt g:kickoff ;
-                g:endsAt   g:finalWhistle .
+g:fullGame      a g:GameInterval ;
+                g:startsAt g:startTime ;
+                g:endsAt   g:endTime .
 
-g:kickoff       a g:GameEventTime ;
-                g:hasReferenceSystem g:UTC ;
-                g:hasValue g:kickoffValue .
+g:firstHalf     a g:GameInterval ;
+                g:startsAt g:startTime ;
+                g:endsAt   g:firstHalfEnd .
 
-g:finalWhistle  a g:GameEventTime ;
-                g:hasReferenceSystem g:UTC ;
-                g:hasValue g:finalWhistleValue .
+g:secondHalf    a g:GameInterval ;
+                g:startsAt g:secondHalfStart ;
+                g:endsAt   g:endTime .
 
-g:UTC           a g:ReferenceSystem ;
+
+g:startTime         a g:GameEventTime ; 
+                    g:hasReferenceSystem g:UTC ; 
+                    g:hasValue g:startTimeValue .
+                    
+g:firstHalfEnd      a g:GameEventTime ; 
+                    g:hasReferenceSystem g:UTC ; 
+                    g:hasValue g:firstHalfEndValue .
+                    
+g:secondHalfStart   a g:GameEventTime ; 
+                    g:hasReferenceSystem g:UTC ; 
+                    g:hasValue g:secondHalfStartValue .
+                    
+g:endTime           a g:GameEventTime ; 
+                    g:hasReferenceSystem g:UTC ; 
+                    g:hasValue g:endTimeValue .
+                    
+g:goal1             a g:GameEventTime ; 
+                    g:hasReferenceSystem g:UTC ; 
+                    g:hasValue g:goal1Value .
+                    
+g:yellowCard1       a g:GameEventTime ; 
+                    g:hasReferenceSystem g:UTC ; 
+                    g:hasValue g:yellowCard1Value .
+
+
+g:UTC           a g:ReferenceSystem ; 
                 rdfs:label "UTC" .
 
-g:kickoffValue       a g:Value ;
-                     g:hasLiteral "2026-12-01T01:15:00Z"^^xsd:dateTime .
 
-g:finalWhistleValue  a g:Value ;
-                     g:hasLiteral "2026-12-01T02:52:00Z"^^xsd:dateTime .
-
+g:startTimeValue          a g:Value ; 
+                          g:hasLiteral "2026-12-01T01:15:00Z"^^xsd:dateTime .
+                          
+g:firstHalfEndValue       a g:Value ; 
+                          g:hasLiteral "2026-12-01T02:00:00Z"^^xsd:dateTime .
+                          
+g:secondHalfStartValue    a g:Value ; 
+                          g:hasLiteral "2026-12-01T02:15:00Z"^^xsd:dateTime .
+                          
+g:endTimeValue            a g:Value ; 
+                          g:hasLiteral "2026-12-01T03:00:00Z"^^xsd:dateTime .
+                          
+g:goal1Value              a g:Value ; 
+                          g:hasLiteral "2026-12-01T01:33:00Z"^^xsd:dateTime .
+                          
+g:yellowCard1Value        a g:Value ; 
+                          g:hasLiteral "2026-12-01T02:40:00Z"^^xsd:dateTime .
+                          
 
 \end{verbatim}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -107,10 +150,14 @@ g:finalWhistleValue  a g:Value ;
 \subsection{Competency Questions}
 \label{cqs:Temporal}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \begin{enumerate}[CQ1.]
 \item When did the game start?
 \item What was the total duration of the game?
 \item When did the game end?
+\item When did the second half start?
+\item At what times were goals scored?
+\item At what times were yellow cards shown?
 \end{enumerate}
 
 \newpage
