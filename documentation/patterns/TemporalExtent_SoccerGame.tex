@@ -86,15 +86,15 @@ g:GameInterval  rdfs:subClassOf g:ComplexGameExtent .
 g:GameEventTime rdfs:subClassOf g:ComplexGameExtent .
 
 g:fullGame      a g:GameInterval ;
-                g:startsAt g:startTime ;
+                g:startsFrom g:startTime ;
                 g:endsAt   g:endTime .
 
 g:firstHalf     a g:GameInterval ;
-                g:startsAt g:startTime ;
+                g:startsFrom g:startTime ;
                 g:endsAt   g:firstHalfEnd .
 
 g:secondHalf    a g:GameInterval ;
-                g:startsAt g:secondHalfStart ;
+                g:startsFrom g:secondHalfStart ;
                 g:endsAt   g:endTime .
 
 
