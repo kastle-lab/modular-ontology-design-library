@@ -47,6 +47,69 @@ This pattern is used for associating some sort of identifier and metadata with a
 \item Where can this information be validated/obtained?
 \end{enumerate}
 
+\subsection{Example: University Student Identification}
+\label{ex:IdentifierStudent}
+
+A university registrar needs to answer a question about a student:
+which number should staff use to look up the student's academic record?
+A library card number might also identify the same person. Storing the
+number alone would leave staff guessing which system issued it.
+
+Figure~\ref{fig:IdentifierStudentExample} shows how the module
+specializes the Identifier pattern. A \textsf{Student} is the person
+being identified. The class \textsf{UniversityStudentIdentifier} is
+a subclass of \textsf{Identifier}. Each identifier in this example
+has a type that names its numbering scheme and a string that records
+the assigned value.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.8\textwidth]{patterns/examples/identifier-student-example}
+\caption{A student identifier links a student to a numbering scheme
+and a text value.}
+\label{fig:IdentifierStudentExample}
+\end{figure}
+
+\paragraph{Example data.}
+The following Turtle uses fictional records. The prefix
+\texttt{id:} refers to the Identifier pattern and \texttt{ex:}
+refers to the university module.
+\begingroup
+\footnotesize
+\begin{verbatim}
+@prefix ex: <https://example.org/university/> .
+@prefix id:
+  <https://archive.org/services/purl/domain/modular_ontology_design_library/identifier#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:UniversityStudentIdentifier rdfs:subClassOf id:Identifier .
+ex:UniversityWNumber a id:IDType .
+
+ex:Student001 a ex:Student ;
+    id:hasIdentifier ex:Identifier001 .
+ex:Identifier001 a ex:UniversityStudentIdentifier ;
+    id:hasIdentifierType ex:UniversityWNumber ;
+    id:identifierAsText "w123abc" .
+
+ex:Student002 a ex:Student ;
+    id:hasIdentifier ex:Identifier002 .
+ex:Identifier002 a ex:UniversityStudentIdentifier ;
+    id:hasIdentifierType ex:UniversityWNumber ;
+    id:identifierAsText "w456def" .
+\end{verbatim}
+\endgroup
+
+\paragraph{Reading the example.}
+To find the university number for \texttt{Student001}, follow
+\textsf{hasIdentifier} to \texttt{Identifier001}. Its
+\textsf{hasIdentifierType} points to \texttt{UniversityWNumber},
+so the registrar knows this is the university number. Reading
+\textsf{identifierAsText} gives \texttt{w123abc}.
+The second student uses the same scheme but has a different value,
+\texttt{w456def}. If the first student also receives a library card,
+a separate identifier can link the card number to its own scheme
+without changing the university number.
+
 \newpage
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % End Section
